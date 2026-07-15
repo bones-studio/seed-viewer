@@ -17,7 +17,9 @@ export const lg: {
     REGEX_ON: boolean,
     DIRPATH: string,
     BROWSER_TYPE: BrowserType,
-    SEARCH_DESC: boolean
+    SEARCH_DESC: boolean,
+    PACKAGE: string,
+    CATEGORY: string
 
 } = {
     ISPROCESSINGFILTER: false,
@@ -35,5 +37,7 @@ export const lg: {
     REGEX_ON: false,
     DIRPATH: "",
     BROWSER_TYPE: g.DEFAULT_BROWSER_MODE,
-    SEARCH_DESC: false
+    SEARCH_DESC: false,
+    PACKAGE: "",
+    CATEGORY: ""
 }

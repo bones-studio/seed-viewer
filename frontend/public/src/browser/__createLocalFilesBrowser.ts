@@ -14,7 +14,7 @@ export function createLocalFilesBrowser(){
     const browser = document.getElementById("browser")!;
     browser.className = "flex flex-col h-full w-full"
     browser.innerHTML = /*html*/`
-      <div class="flex flex-wrap m-2 gap-2 flex-initial items-center">
+    <div class="flex flex-wrap m-2 gap-2 flex-initial items-center">
         <div class="relative grow basis-[8rem]">
             <span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="font-size: 18px;">search</span>
             <input spellcheck="false" id="tab-search-input" type="text" name="search" placeholder="Search for moves..." class="w-full pl-8 pr-3 py-1.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:border-gray-400 focus:bg-white transition-colors">
@@ -29,24 +29,67 @@ export function createLocalFilesBrowser(){
         <button id="tab-search-desc" class="p-1 rounded-lg text-gray-400 hover:text-gray-900 transition-colors" title="Search in natural descriptions">
             <span class="material-symbols-outlined" style="font-size: 20px;">description</span>
         </button>
+    </div>
 
+    <div class="flex flex-wrap mx-2 gap-2 flex-initial items-center justify-between">
+        <div class="relative basis-[9rem] min-w-[8rem] flex-grow">
+            <select id="tab-package-filter" aria-label="Filter by package" title="Filter by package" class="w-full appearance-none pl-3 pr-8 py-1.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:border-gray-400 focus:bg-white transition-colors cursor-pointer">
+                <option value="">All packages</option>
+                <option value="Communication">Communication</option>
+                <option value="Dances">Dances</option>
+                <option value="Everyday">Everyday</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Interactions">Interactions</option>
+                <option value="Locomotion">Locomotion</option>
+                <option value="Other">Other</option>
+                <option value="Sport">Sport</option>
+            </select>
+            <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="font-size: 18px;">expand_more</span>
         </div>
 
-        <table id="browser-table-header" class="w-full table-fixed flex-none"></table>
-        <div class="flex-1 overflow-auto">
+        <div class="relative basis-[9rem] min-w-[8rem] flex-grow">
+            <select id="tab-category-filter" aria-label="Filter by category" title="Filter by category" class="w-full appearance-none pl-3 pr-8 py-1.5 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:border-gray-400 focus:bg-white transition-colors cursor-pointer">
+                <option value="">All categories</option>
+                <option value="Advanced Locomotion">Advanced Locomotion</option>
+                <option value="Baseline">Baseline</option>
+                <option value="Basic Locomotion Neutral">Basic Locomotion Neutral</option>
+                <option value="Basic Locomotion Styles">Basic Locomotion Styles</option>
+                <option value="Communication">Communication</option>
+                <option value="Complex Actions">Complex Actions</option>
+                <option value="Consuming">Consuming</option>
+                <option value="Dancing">Dancing</option>
+                <option value="Environments">Environments</option>
+                <option value="Gestures">Gestures</option>
+                <option value="Household">Household</option>
+                <option value="Looking and Pointing">Looking and Pointing</option>
+                <option value="Magic">Magic</option>
+                <option value="Martial Arts">Martial Arts</option>
+                <option value="Object Interaction">Object Interaction</option>
+                <option value="Object Manipulation">Object Manipulation</option>
+                <option value="Other">Other</option>
+                <option value="Sports">Sports</option>
+                <option value="Stunts">Stunts</option>
+                <option value="Unusual Locomotion">Unusual Locomotion</option>
+            </select>
+            <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="font-size: 18px;">expand_more</span>
+        </div>
+    </div>
+
+    <table id="browser-table-header" class="w-full table-fixed flex-none"></table>
+    <div class="flex-1 overflow-auto">
         <table id="browser-table" class="w-full table-fixed"></table>
-        </div>
+    </div>
 
-        <div class="flex flex-wrap m-2 gap-2 flex-none items-center justify-end">
-            <span id="tab-total-moves" class="text-xs text-gray-400 whitespace-nowrap"></span>
-            <div class="flex flex-row items-center gap-1 text-sm text-gray-500">
-                <button id="tab-page-prev" class="myicon p-0.5 cursor-pointer" title="Previous page"><span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span></button>
-                <input spellcheck="false" class="w-8 text-center text-sm border border-gray-300 rounded bg-white" type="number" id="tab-page" min="1" max="5" value="${lg.PAGE}" onKeyDown="checkLength(event)">
-                <span id="tab-max-pages">/??</span>
-                <button id="tab-page-next" class="myicon p-0.5 cursor-pointer" title="Next page"><span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span></button>
-            </div>
+    <div class="flex flex-wrap m-2 gap-2 flex-none items-center justify-end">
+        <span id="tab-total-moves" class="text-xs text-gray-400 whitespace-nowrap"></span>
+        <div class="flex flex-row items-center gap-1 text-sm text-gray-500">
+            <button id="tab-page-prev" class="myicon p-0.5 cursor-pointer" title="Previous page"><span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span></button>
+            <input spellcheck="false" class="w-8 text-center text-sm border border-gray-300 rounded bg-white" type="number" id="tab-page" min="1" max="5" value="${lg.PAGE}" onKeyDown="checkLength(event)">
+            <span id="tab-max-pages">/??</span>
+            <button id="tab-page-next" class="myicon p-0.5 cursor-pointer" title="Next page"><span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span></button>
         </div>
-        `
+    </div>
+    `
     // <button id="browser-help" class="leading-[0]">
     //     <span class="material-symbols-outlined text-teal-500">
     //     help
@@ -119,6 +162,22 @@ export function createLocalFilesBrowser(){
             getTablePage()
         }
     })
+
+    const packageSelect = document.getElementById("tab-package-filter") as HTMLSelectElement;
+    packageSelect.value = lg.PACKAGE;
+    packageSelect.addEventListener("change", () => {
+        lg.PACKAGE = packageSelect.value;
+        updateCurrentPage(1);
+        getTablePage();
+    });
+
+    const categorySelect = document.getElementById("tab-category-filter") as HTMLSelectElement;
+    categorySelect.value = lg.CATEGORY;
+    categorySelect.addEventListener("change", () => {
+        lg.CATEGORY = categorySelect.value;
+        updateCurrentPage(1);
+        getTablePage();
+    });
 
     document.getElementById("tab-page-prev")!.addEventListener("click", () => {
         if (lg.PAGE > 1) {

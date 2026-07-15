@@ -9,7 +9,6 @@ from globals import Global
 router = APIRouter()
 
 
-
 @router.get("/{filename}")
 def get_metadata(filename: str):
     """
@@ -37,9 +36,16 @@ def get_moves(
     perpage: int = 1000,
     query: str = "",
     search_desc: bool = False,
+    package: str = "",
+    category: str = "",
 ):
     
-    moves = get_matching_moves(query, search_desc=search_desc)
+    moves = get_matching_moves(
+        query,
+        search_desc=search_desc,
+        package=package,
+        category=category,
+    )
     
     # if no bvh found
     if len(moves) == 0:

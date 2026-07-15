@@ -4,10 +4,15 @@ import pandas as pd
 
 CACHE = {}
 
-def get_matching_moves(query:str, search_desc:bool = False) -> pd.DataFrame:
+def get_matching_moves(
+    query: str,
+    search_desc: bool = False,
+    package: str = "",
+    category: str = "",
+) -> pd.DataFrame:
     "find all rows in the Global.metadata whose index or move_name match the query"
 
-    cache_key = f"{query}|desc={search_desc}"
+    cache_key = (query, search_desc, package, category)
     if cache_key in CACHE:
         return Global.metadata.loc[CACHE[cache_key]]
 
@@ -29,6 +34,14 @@ def get_matching_moves(query:str, search_desc:bool = False) -> pd.DataFrame:
     else:
         matched = Global.metadata
 
+    for column, selected_value in (("package", package), ("category", category)):
+        if not selected_value:
+            continue
+        if column not in matched.columns:
+            matched = matched.iloc[0:0]
+            break
+        matched = matched[matched[column].fillna("").astype(str) == selected_value]
+
     # Sort by take_date descending (most recent first), then by index
     if "take_date" in matched.columns:
         matched = matched.sort_values("take_date", ascending=False, kind="stable")
@@ -37,4 +50,3 @@ def get_matching_moves(query:str, search_desc:bool = False) -> pd.DataFrame:
     CACHE[cache_key] = mons
 
     return Global.metadata.loc[mons]
-

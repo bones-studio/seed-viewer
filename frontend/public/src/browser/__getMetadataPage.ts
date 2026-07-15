@@ -12,12 +12,16 @@ export async function getTablePage() {
     
     let url:string;
     if (lg.BROWSER_TYPE === "localFiles") {
-        url = `${g.BACKEND_URL}/storage_local/metadata/?` +
-            `page=${lg.PAGE}&` +
-            `perpage=${lg.PERPAGE}&` +
-            `query=${lg.QUERY}&` +
-            `regex=${lg.REGEX_ON}&` +
-            `search_desc=${lg.SEARCH_DESC}`
+        const params = new URLSearchParams({
+            page: lg.PAGE.toString(),
+            perpage: lg.PERPAGE.toString(),
+            query: lg.QUERY,
+            regex: lg.REGEX_ON.toString(),
+            search_desc: lg.SEARCH_DESC.toString(),
+            package: lg.PACKAGE,
+            category: lg.CATEGORY,
+        });
+        url = `${g.BACKEND_URL}/storage_local/metadata/?${params.toString()}`
     }
     else {
         alert("BUG: Unknown browser type")
